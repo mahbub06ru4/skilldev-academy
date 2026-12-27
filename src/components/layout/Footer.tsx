@@ -22,7 +22,7 @@ export function Footer({ onSelectTrack }: { onSelectTrack: (id: (typeof tracks)[
       <div className="shell grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1.3fr_1.2fr_1fr]">
         <div className="sm:col-span-2 lg:col-span-1">
           <Logo light />
-          <p className="mt-4 max-w-xs text-sm leading-relaxed">{site.tagline}. Online learning for KG to Class 8, with proposed courses for job seekers and professionals.</p>
+          <p className="mt-4 max-w-xs text-sm leading-relaxed">{site.tagline}. Online learning for KG to Class 8, with proposed courses for freelancers and professionals.</p>
         </div>
         <Column title="Explore">
           {navLinks.map((l) => <li key={l.id}><a className={link} href={`#${l.id}`}>{l.label}</a></li>)}

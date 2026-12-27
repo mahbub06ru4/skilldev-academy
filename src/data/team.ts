@@ -8,13 +8,26 @@ export interface Member {
   name: string;
   bio: string;
   qualifications?: string[];
+  /** Longer profile, shown when the card is expanded. */
+  details?: { heading: string; text: string }[];
   photo?: string;
 }
 
 export const founder: Member = {
   role: 'Founder',
-  name: '',
-  bio: 'The founder’s story, background and hopes for every learner will be shared here.',
+  name: 'Engr. Mahi',
+  bio: 'Founder of SkillDev Academy.',
+  details: [
+    {
+      heading: 'The mission of the academy',
+      text: 'Empower children and adults with moral values, global communication skills, and practical technology knowledge while supporting their regular school or work.',
+    },
+    {
+      heading: 'The vision',
+      text: 'A globally connected learning community that starts online and may expand into physical innovation and language learning facilities.',
+    },
+    { heading: 'Background and experience', text: 'Details will be added soon.' },
+  ],
 };
 
 const trainer = (role: string, bio: string): Member => ({ role, name: '', bio });

@@ -11,7 +11,7 @@ import { Tabs } from '../ui/Tabs';
 const TBA = 'To be announced';
 
 export function ProfessionalSection() {
-  const [audience, setAudience] = useState<Audience>('seekers');
+  const [audience, setAudience] = useState<Audience>('freelancers');
   const book = useBooking();
 
   return (
@@ -21,7 +21,7 @@ export function ProfessionalSection() {
           id="professional-title"
           eyebrow="For Adult Learners"
           title="Professional Courses"
-          description={`Proposed courses for job seekers and working professionals, planned for ${site.adultHours} and run separately from our children’s classes.`}
+          description={`Proposed courses for freelancers and working professionals, planned for ${site.adultHours} and run separately from our children’s classes.`}
         />
         <div className="mt-12">
           <Tabs label="Course audience" tabs={audiences} active={audience} onChange={setAudience} />

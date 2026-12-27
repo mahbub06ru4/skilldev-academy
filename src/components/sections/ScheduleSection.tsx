@@ -49,7 +49,7 @@ export function ScheduleSection() {
         <Reveal className="mt-5">
           <div className="flex flex-col items-center gap-5 rounded-3xl border border-amber-400/40 bg-amber-400/10 p-6 text-center sm:flex-row sm:justify-between sm:p-8 sm:text-left">
             <div>
-              <p className="text-xs font-bold tracking-widest text-amber-300 uppercase">Job seekers &amp; professionals</p>
+              <p className="text-xs font-bold tracking-widest text-amber-300 uppercase">Freelancers &amp; professionals</p>
               <h3 className="mt-2 text-2xl font-extrabold text-white">{site.adultHours}</h3>
               <p className="mt-1 text-sm text-slate-300">Evening classes planned for adults, after the working day.</p>
             </div>

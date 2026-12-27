@@ -17,7 +17,7 @@ export const faqs = [
   },
   {
     q: 'Who can enroll?',
-    a: 'Children from KG to Class 8 join one of two tracks: Early Years & Primary Foundation (KG – Class 5) and Junior Innovators & Future Tech (Class 6 – Class 8). Separate courses are also proposed for job seekers and working professionals.',
+    a: 'Children from KG to Class 8 join one of two tracks: Early Years & Primary Foundation (KG – Class 5) and Junior Innovators & Future Tech (Class 6 – Class 8). Separate courses are also proposed for freelancers and working professionals.',
   },
   {
     q: 'How are students assessed?',

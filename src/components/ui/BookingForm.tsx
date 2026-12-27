@@ -47,7 +47,7 @@ const forms = {
     fields: [
       { id: 'fullName', label: 'Your Name', autoComplete: 'name' },
       phoneField,
-      { id: 'occupation', label: 'Current Situation', type: 'select', placeholder: 'Select one', options: ['Job seeker', 'Working professional', 'University / college student', 'Other'] },
+      { id: 'occupation', label: 'Current Situation', type: 'select', placeholder: 'Select one', options: ['Freelancer', 'Working professional', 'University / college student', 'Other'] },
       { id: 'time', label: 'Preferred Time', type: 'select', placeholder: 'Select time', options: [site.adultHours, 'Another time (explained in my message)'] },
       { id: 'course', label: 'Course', type: 'select', placeholder: 'Select course', options: courses.map((c) => c.title), full: true },
       messageField,
