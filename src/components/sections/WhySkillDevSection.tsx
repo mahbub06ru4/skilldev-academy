@@ -5,8 +5,8 @@ import { SectionHeading } from '../ui/SectionHeading';
 
 const features = [
   { icon: MonitorPlay, tone: 'bg-blue-100 text-royal', title: 'Live Mentors + Smart Recorded Labs', text: 'Small-group interactive learning sessions, supported by bite-sized recorded lessons and guided practice.' },
-  { icon: Scale, tone: 'bg-emerald-100 text-emerald-700', title: 'Balanced Learning Without Extra Pressure', text: 'Hands-on project-based learning that complements school subjects without creating unnecessary exam stress.' },
-  { icon: FolderKanban, tone: 'bg-amber-100 text-amber-700', title: 'Monthly Learning Portfolios', text: 'Showcase student progress through learning milestones, coding projects, recitation progress where appropriate, and mentor feedback.' },
+  { icon: Scale, tone: 'bg-emerald-100 text-emerald-700', title: 'Balanced Learning Without Extra Pressure', text: 'Hands-on, project-based learning that complements school subjects and fits beside a job, without unnecessary exam stress.' },
+  { icon: FolderKanban, tone: 'bg-amber-100 text-amber-700', title: 'Monthly Learning Portfolios', text: 'Showcase learner progress through learning milestones, coding projects, recitation progress where appropriate, and mentor feedback.' },
 ];
 
 export function WhySkillDevSection() {
@@ -16,8 +16,8 @@ export function WhySkillDevSection() {
         <SectionHeading
           id="why-title"
           eyebrow="The SkillDev Advantage"
-          title="We Don’t Replace Your Child’s School—We Supercharge It."
-          description="Traditional schooling provides the academic foundation. SkillDev Academy complements that journey with meaningful skills, personalized guidance, and creative learning experiences."
+          title="We Don’t Replace Your School or Job—We Supercharge Your Growth."
+          description="School builds the academic foundation and work builds experience. SkillDev Academy complements both with meaningful skills, personalized guidance, and practical learning."
         />
         <div className="mt-14 grid gap-6 md:grid-cols-3">
           {features.map(({ icon: Icon, tone, title, text }, i) => (
@@ -31,7 +31,7 @@ export function WhySkillDevSection() {
           ))}
         </div>
         <p className="mt-6 text-center text-sm text-slate-500">
-          This describes our planned learning model. Please ask us what is currently available for your child’s grade.
+          This describes our planned learning model. Please ask us what is currently available for your child’s grade or your chosen course.
         </p>
       </div>
     </section>

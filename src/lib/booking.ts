@@ -5,29 +5,42 @@ const name = (label: string) =>
   z
     .string()
     .trim()
-    .min(2, `Please enter the ${label} (at least 2 characters).`)
+    .min(2, `Please enter ${label} (at least 2 characters).`)
     .max(60, 'Please keep this under 60 characters.');
 
-export const bookingSchema = z.object({
-  parentName: name('parent’s name'),
-  studentName: name('student’s name'),
-  grade: z.string().min(1, 'Please choose a grade.'),
-  track: z.string().min(1, 'Please choose a track.'),
-  slot: z.string().min(1, 'Please choose a preferred time slot.'),
-  phone: z
-    .string()
-    .trim()
-    .min(1, 'Please enter a WhatsApp or phone number.')
-    .refine(
-      (v) => /^\+?[\d\s()-]+$/.test(v) && v.replace(/\D/g, '').length >= 7 && v.replace(/\D/g, '').length <= 15,
-      'Enter a valid number, 7–15 digits (e.g. +880 1XXX XXXXXX).',
-    ),
-  message: z.string().trim().max(500, 'Please keep your message under 500 characters.'),
+const choice = (label: string) => z.string().min(1, `Please choose ${label}.`);
+
+const phone = z
+  .string()
+  .trim()
+  .min(1, 'Please enter a WhatsApp or phone number.')
+  .refine(
+    (v) => /^\+?[\d\s()-]+$/.test(v) && v.replace(/\D/g, '').length >= 7 && v.replace(/\D/g, '').length <= 15,
+    'Enter a valid number, 7–15 digits (e.g. +880 1XXX XXXXXX).',
+  );
+
+const message = z.string().trim().max(500, 'Please keep your message under 500 characters.');
+
+export const trialSchema = z.object({
+  parentName: name('the parent’s name'),
+  studentName: name('the student’s name'),
+  grade: choice('a grade'),
+  track: choice('a track'),
+  slot: choice('a preferred time slot'),
+  phone,
+  message,
 });
 
-export type BookingData = z.infer<typeof bookingSchema>;
+export const courseSchema = z.object({
+  fullName: name('your name'),
+  phone,
+  occupation: choice('your current situation'),
+  course: choice('a course'),
+  time: choice('a preferred time'),
+  message,
+});
 
-export function buildBookingMessage(d: BookingData): string {
+export function buildTrialMessage(d: z.infer<typeof trialSchema>): string {
   return [
     `Assalamu Alaikum, I would like to book a free trial class at ${site.name}.`,
     '',
@@ -40,5 +53,20 @@ export function buildBookingMessage(d: BookingData): string {
     `Message: ${d.message || '-'}`,
     '',
     'Please let me know the available trial class schedule.',
+  ].join('\n');
+}
+
+export function buildCourseMessage(d: z.infer<typeof courseSchema>): string {
+  return [
+    `Assalamu Alaikum, I am interested in a professional course at ${site.name}.`,
+    '',
+    `Name: ${d.fullName}`,
+    `Current Situation: ${d.occupation}`,
+    `Course: ${d.course}`,
+    `Preferred Time: ${d.time}`,
+    `Phone Number: ${d.phone}`,
+    `Message: ${d.message || '-'}`,
+    '',
+    'Please share the course details and schedule.',
   ].join('\n');
 }

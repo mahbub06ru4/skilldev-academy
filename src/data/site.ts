@@ -7,8 +7,10 @@ const env = import.meta.env;
 
 export const site = {
   name: 'SkillDev Academy',
-  tagline: 'AI-Powered Early Years & Future Skills Institute',
+  tagline: 'AI-Powered Early Years, School & Future Skills Institute',
   hours: '3:00 PM – 9:00 PM',
+  /** Job seeker and professional courses. */
+  adultHours: '9:00 PM – 11:00 PM',
   /** e.g. "Bangladesh Standard Time (GMT+6)". Left empty until confirmed. */
   timeZone: '',
   whatsappNumber: (env.VITE_WHATSAPP_NUMBER || '').replace(/\D/g, ''),
@@ -24,6 +26,8 @@ export const site = {
 export const navLinks = [
   { id: 'programs', label: 'Programs' },
   { id: 'schedule', label: 'Schedule' },
+  { id: 'professional', label: 'For Professionals' },
   { id: 'mission', label: 'Mission & Vision' },
+  { id: 'team', label: 'Our Team' },
   { id: 'faq', label: 'FAQ' },
 ];

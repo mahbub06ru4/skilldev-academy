@@ -3,7 +3,7 @@ import { blendedFeatures, slots, WINDOW_MINUTES } from '../../data/schedule';
 import { site } from '../../data/site';
 import { useBooking } from '../../hooks/useBooking';
 import { slotLabel } from '../../lib/trackOptions';
-import { Button } from '../ui/Button';
+import { Button, ButtonLink } from '../ui/Button';
 import { Reveal } from '../ui/Reveal';
 import { SectionHeading } from '../ui/SectionHeading';
 
@@ -17,8 +17,8 @@ export function ScheduleSection() {
           dark
           id="schedule-title"
           eyebrow="Flexible Schedule"
-          title="Pick a Slot That Fits Your Family’s Routine"
-          description="All live sessions are planned within the 3:00 PM – 9:00 PM window, supported by recorded learning modules."
+          title="Pick a Slot That Fits Your Routine"
+          description="Live sessions for KG to Class 8 are planned within the 3:00 PM – 9:00 PM window, supported by recorded learning modules."
         />
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {slots.map((slot, i) => (
@@ -45,6 +45,17 @@ export function ScheduleSection() {
             </Reveal>
           ))}
         </div>
+
+        <Reveal className="mt-5">
+          <div className="flex flex-col items-center gap-5 rounded-3xl border border-amber-400/40 bg-amber-400/10 p-6 text-center sm:flex-row sm:justify-between sm:p-8 sm:text-left">
+            <div>
+              <p className="text-xs font-bold tracking-widest text-amber-300 uppercase">Job seekers &amp; professionals</p>
+              <h3 className="mt-2 text-2xl font-extrabold text-white">{site.adultHours}</h3>
+              <p className="mt-1 text-sm text-slate-300">Evening classes planned for adults, after the working day.</p>
+            </div>
+            <ButtonLink variant="amber" href="#professional">See adult courses</ButtonLink>
+          </div>
+        </Reveal>
 
         <Reveal className="mt-8">
           <div className="rounded-3xl bg-white p-6 sm:p-8">

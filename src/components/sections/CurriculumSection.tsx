@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, RefreshCw } from 'lucide-react';
 import { AnimatePresence } from 'motion/react';
 import * as m from 'motion/react-m';
 import { journey, tracks, type TrackId } from '../../data/curriculum';
@@ -30,6 +30,18 @@ export function CurriculumSection({ active, onChange }: Props) {
           title="Two Specialized Learning Tracks — KG to Class 8"
           description="Follow the journey, choose a track, then tap any topic to see what it means."
         />
+
+        <Reveal className="mx-auto mt-8 max-w-3xl">
+          <div className="flex flex-col items-center gap-4 rounded-3xl border border-emerald-600/25 bg-emerald-50 p-5 text-center sm:flex-row sm:p-6 sm:text-left">
+            <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-emerald-700 text-white"><RefreshCw aria-hidden className="size-6" /></span>
+            <div>
+              <h3 className="text-lg font-bold">A Living Syllabus, Updated for the AI Era</h3>
+              <p className="mt-1 text-sm leading-relaxed text-slate-700">
+                Our syllabus is not fixed. It is reviewed and updated as technology and AI evolve, so topics, tools and projects may change to keep learning current and age-appropriate.
+              </p>
+            </div>
+          </div>
+        </Reveal>
 
         <Reveal className="mt-12">
           <ol aria-label="Learning journey" className="relative grid gap-4 md:grid-cols-4">

@@ -1,6 +1,6 @@
 # skilldev-academy
 
-Website for **SkillDev Academy** — AI-Powered Early Years & Future Skills Institute.
+Website for **SkillDev Academy** — AI-Powered Early Years, School & Future Skills Institute.
 A static single-page site built with Vite, React, TypeScript, Tailwind CSS, Motion, Lucide, React Hook Form and Zod.
 
 ## 1. Install

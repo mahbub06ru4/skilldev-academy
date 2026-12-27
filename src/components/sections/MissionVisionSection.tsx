@@ -14,13 +14,13 @@ export function MissionVisionSection() {
   return (
     <section id="mission" aria-labelledby="mission-title" tabIndex={-1} className="py-20 sm:py-28">
       <div className="shell">
-        <SectionHeading id="mission-title" eyebrow="Mission, Vision & Goals" title="Shaping Confident, Future-Ready Learners—One Afternoon at a Time" />
+        <SectionHeading id="mission-title" eyebrow="Mission, Vision & Goals" title="Shaping Confident, Future-Ready Learners—One Session at a Time" />
         <div className="mx-auto mt-14 grid max-w-md gap-6 lg:max-w-none lg:grid-cols-3 lg:items-end">
           <Reveal className="h-full">
             <article className={`${arch} border-line bg-white`}>
               <span className="grid size-16 place-items-center rounded-full bg-emerald-100 text-emerald-700"><Compass aria-hidden className="size-8" /></span>
               <h3 className="mt-6 text-2xl font-extrabold">Mission</h3>
-              <p className="mt-4 leading-relaxed text-slate-600">Empower young learners with moral values, global communication skills, and practical technology knowledge while supporting their regular schooling.</p>
+              <p className="mt-4 leading-relaxed text-slate-600">Empower children and adults with moral values, global communication skills, and practical technology knowledge while supporting their regular school or work.</p>
             </article>
           </Reveal>
           <Reveal delay={0.1} className="h-full">

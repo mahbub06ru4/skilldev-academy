@@ -41,7 +41,7 @@ export function Navbar() {
         <ul className="hidden items-center gap-1 lg:flex">
           {navLinks.map((l) => (
             <li key={l.id}>
-              <a href={`#${l.id}`} className="rounded-full px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 hover:text-navy">{l.label}</a>
+              <a href={`#${l.id}`} className="rounded-full px-2 py-2 text-[0.8125rem] whitespace-nowrap xl:px-4 xl:text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 hover:text-navy">{l.label}</a>
             </li>
           ))}
         </ul>

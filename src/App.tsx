@@ -8,7 +8,9 @@ import { CurriculumSection } from './components/sections/CurriculumSection';
 import { FAQSection } from './components/sections/FAQSection';
 import { HeroSection } from './components/sections/HeroSection';
 import { MissionVisionSection } from './components/sections/MissionVisionSection';
+import { ProfessionalSection } from './components/sections/ProfessionalSection';
 import { ScheduleSection } from './components/sections/ScheduleSection';
+import { TeamSection } from './components/sections/TeamSection';
 import { WhySkillDevSection } from './components/sections/WhySkillDevSection';
 import { Modal } from './components/ui/Modal';
 import type { TrackId } from './data/curriculum';
@@ -37,7 +39,9 @@ export default function App() {
             <WhySkillDevSection />
             <CurriculumSection active={track} onChange={setTrack} />
             <ScheduleSection />
+            <ProfessionalSection />
             <MissionVisionSection />
+            <TeamSection />
             <FAQSection />
             <CTASection />
           </main>
@@ -46,7 +50,7 @@ export default function App() {
           </div>
           <FloatingActions />
           {booking && (
-            <Modal title="Book a Free Trial Class" description="Your details are sent only through your own WhatsApp." onClose={closeBooking}>
+            <Modal title={booking.kind === 'course' ? 'Professional Course Enquiry' : 'Book a Free Trial Class'} description="Your details are sent only through your own WhatsApp." onClose={closeBooking}>
               <Suspense fallback={<p role="status" className="py-16 text-center">Loading form…</p>}>
                 <BookingForm preset={booking} onClose={closeBooking} />
               </Suspense>

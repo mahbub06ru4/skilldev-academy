@@ -18,6 +18,10 @@ export function CTASection() {
             <div className="relative mx-auto max-w-2xl">
               <h2 id="trial-title" className="text-3xl font-extrabold text-white sm:text-4xl">Experience SkillDev Academy With a Free Trial Class</h2>
               <p className="mt-4 text-lg text-blue-100">Discover how balanced, interactive learning can complement your child’s regular school journey.</p>
+              <p className="mt-3 text-sm text-blue-100">
+                Job seeker or professional?{' '}
+                <button type="button" onClick={() => book({ kind: 'course' })} className="font-semibold text-amber-300 underline underline-offset-4">Enquire about adult courses</button>
+              </p>
               <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                 <Button variant="amber" size="lg" onClick={() => book()}><CalendarCheck aria-hidden className="size-5" /> Book Free Trial</Button>
                 <WhatsAppButton variant="ghostLight" size="lg" />

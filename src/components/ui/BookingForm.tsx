@@ -2,34 +2,78 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { AlertCircle, CheckCircle2, Copy, LoaderCircle, Send } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { useForm } from 'react-hook-form';
+import type { z } from 'zod';
+import { courses } from '../../data/courses';
+import { site } from '../../data/site';
 import type { BookingPreset } from '../../hooks/useBooking';
-import { bookingSchema, buildBookingMessage, type BookingData } from '../../lib/booking';
+import { buildCourseMessage, buildTrialMessage, courseSchema, trialSchema } from '../../lib/booking';
 import { grades, slotOptions, trackOptions } from '../../lib/trackOptions';
 import { isWhatsAppConfigured, whatsappUrl } from '../../lib/whatsapp';
 import { Button, ButtonLink } from './Button';
 
 type Result = { status: 'ready'; url: string; opened: boolean } | { status: 'failed'; message: string };
+type Values = Record<string, string>;
+
+interface Field {
+  id: string;
+  label: string;
+  type?: 'tel' | 'select' | 'textarea';
+  placeholder?: string;
+  options?: string[];
+  autoComplete?: string;
+  full?: boolean;
+}
+
+const phoneField: Field = { id: 'phone', label: 'WhatsApp / Phone Number', type: 'tel', autoComplete: 'tel', placeholder: '+880 1XXX XXXXXX' };
+const messageField: Field = { id: 'message', label: 'Message (optional)', type: 'textarea', full: true };
+
+const forms = {
+  trial: {
+    schema: trialSchema,
+    build: buildTrialMessage as (d: never) => string,
+    fields: [
+      { id: 'parentName', label: 'Parent Name', autoComplete: 'name' },
+      { id: 'studentName', label: 'Student Name', autoComplete: 'off' },
+      { id: 'grade', label: 'Grade', type: 'select', placeholder: 'Select grade', options: grades },
+      phoneField,
+      { id: 'track', label: 'Track of Interest', type: 'select', placeholder: 'Select track', options: trackOptions, full: true },
+      { id: 'slot', label: 'Preferred Time Slot', type: 'select', placeholder: 'Select slot', options: slotOptions, full: true },
+      messageField,
+    ] as Field[],
+  },
+  course: {
+    schema: courseSchema,
+    build: buildCourseMessage as (d: never) => string,
+    fields: [
+      { id: 'fullName', label: 'Your Name', autoComplete: 'name' },
+      phoneField,
+      { id: 'occupation', label: 'Current Situation', type: 'select', placeholder: 'Select one', options: ['Job seeker', 'Working professional', 'University / college student', 'Other'] },
+      { id: 'time', label: 'Preferred Time', type: 'select', placeholder: 'Select time', options: [site.adultHours, 'Another time (explained in my message)'] },
+      { id: 'course', label: 'Course', type: 'select', placeholder: 'Select course', options: courses.map((c) => c.title), full: true },
+      messageField,
+    ] as Field[],
+  },
+};
 
 const inputClass =
   'w-full min-h-12 rounded-xl border border-slate-300 bg-white px-3.5 text-base text-navy placeholder:text-slate-400 aria-invalid:border-red-600';
 
 export default function BookingForm({ preset, onClose }: { preset: BookingPreset; onClose: () => void }) {
+  const config = forms[preset.kind ?? 'trial'];
   const [result, setResult] = useState<Result | null>(null);
   const [copied, setCopied] = useState(false);
+  const presets: Record<string, string | undefined> = { track: preset.track, slot: preset.slot, course: preset.course };
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm<BookingData>({
-    resolver: zodResolver(bookingSchema),
-    defaultValues: {
-      parentName: '', studentName: '', grade: '', phone: '', message: '',
-      track: preset.track ?? '', slot: preset.slot ?? '',
-    },
+  } = useForm<Values>({
+    resolver: zodResolver(config.schema as unknown as z.ZodType<Values, Values>),
+    defaultValues: Object.fromEntries(config.fields.map((f) => [f.id, presets[f.id] ?? ''])),
   });
 
-  const onSubmit = async (data: BookingData) => {
-    const message = buildBookingMessage(data);
+  const onSubmit = async (data: Values) => {
+    const message = config.build(data as never);
     if (!isWhatsAppConfigured) {
       setResult({ status: 'failed', message });
       return;
@@ -49,7 +93,7 @@ export default function BookingForm({ preset, onClose }: { preset: BookingPreset
         <h3 className="mt-4 text-xl font-extrabold">One more step: press send in WhatsApp</h3>
         <p className="mx-auto mt-3 max-w-md text-slate-600">
           {result.opened ? 'We opened WhatsApp with your message filled in.' : 'Your message is ready. Use the button below to open WhatsApp.'}{' '}
-          Your inquiry reaches us only after you send it. Nothing has been saved or booked yet, and a trial is confirmed only when our team replies.
+          Your inquiry reaches us only after you send it. Nothing has been saved or booked yet, and your place is confirmed only when our team replies.
         </p>
         <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
           <ButtonLink href={result.url} target="_blank" rel="noopener noreferrer">
@@ -80,46 +124,45 @@ export default function BookingForm({ preset, onClose }: { preset: BookingPreset
     );
   }
 
-  const field = (id: keyof BookingData) => ({
-    id,
-    'aria-invalid': Boolean(errors[id]),
-    'aria-describedby': errors[id] ? `${id}-error` : undefined,
-    ...register(id),
-  });
-
-  const wrap = (id: keyof BookingData, label: string, control: ReactNode, full = false) => (
-    <div className={full ? 'sm:col-span-2' : undefined}>
-      <label htmlFor={id} className="mb-1.5 block text-sm font-semibold text-navy">{label}</label>
-      {control}
-      {errors[id] && (
-        <p id={`${id}-error`} className="mt-1.5 flex items-start gap-1.5 text-sm text-red-700">
-          <AlertCircle aria-hidden className="mt-0.5 size-4 shrink-0" />
-          {errors[id]?.message}
-        </p>
-      )}
-    </div>
-  );
-
-  const select = (id: keyof BookingData, label: string, placeholder: string, options: string[], full = false) =>
-    wrap(
-      id,
-      label,
-      <select {...field(id)} className={inputClass}>
-        <option value="">{placeholder}</option>
-        {options.map((o) => <option key={o}>{o}</option>)}
-      </select>,
-      full,
+  const control = (f: Field) => {
+    const error = errors[f.id]?.message;
+    const props = {
+      id: f.id,
+      className: inputClass,
+      'aria-invalid': Boolean(error),
+      'aria-describedby': error ? `${f.id}-error` : undefined,
+      ...register(f.id),
+    };
+    let input: ReactNode;
+    if (f.type === 'select') {
+      input = (
+        <select {...props}>
+          <option value="">{f.placeholder}</option>
+          {f.options?.map((o) => <option key={o}>{o}</option>)}
+        </select>
+      );
+    } else if (f.type === 'textarea') {
+      input = <textarea {...props} rows={3} className={`${inputClass} py-3`} />;
+    } else {
+      input = <input {...props} type={f.type ?? 'text'} autoComplete={f.autoComplete} placeholder={f.placeholder} />;
+    }
+    return (
+      <div key={f.id} className={f.full ? 'sm:col-span-2' : undefined}>
+        <label htmlFor={f.id} className="mb-1.5 block text-sm font-semibold text-navy">{f.label}</label>
+        {input}
+        {error && (
+          <p id={`${f.id}-error`} className="mt-1.5 flex items-start gap-1.5 text-sm text-red-700">
+            <AlertCircle aria-hidden className="mt-0.5 size-4 shrink-0" />
+            {error}
+          </p>
+        )}
+      </div>
     );
+  };
 
   return (
     <form noValidate onSubmit={handleSubmit(onSubmit)} className="grid gap-4 sm:grid-cols-2">
-      {wrap('parentName', 'Parent Name', <input {...field('parentName')} autoComplete="name" className={inputClass} />)}
-      {wrap('studentName', 'Student Name', <input {...field('studentName')} autoComplete="off" className={inputClass} />)}
-      {select('grade', 'Grade', 'Select grade', grades)}
-      {wrap('phone', 'WhatsApp / Phone Number', <input {...field('phone')} type="tel" inputMode="tel" autoComplete="tel" placeholder="+880 1XXX XXXXXX" className={inputClass} />)}
-      {select('track', 'Track of Interest', 'Select track', trackOptions, true)}
-      {select('slot', 'Preferred Time Slot', 'Select slot', slotOptions, true)}
-      {wrap('message', 'Message (optional)', <textarea {...field('message')} rows={3} className={`${inputClass} py-3`} />, true)}
+      {config.fields.map(control)}
       <div className="sm:col-span-2">
         <Button type="submit" size="lg" disabled={isSubmitting} className="w-full">
           {isSubmitting ? <LoaderCircle aria-hidden className="size-5 animate-spin" /> : <Send aria-hidden className="size-5" />}

@@ -1,5 +1,5 @@
 import * as m from 'motion/react-m';
-import { useRef, type KeyboardEvent } from 'react';
+import { useId, useRef, type KeyboardEvent } from 'react';
 import { cn } from '../../lib/cn';
 
 interface Tab<T extends string> {
@@ -17,6 +17,7 @@ interface Props<T extends string> {
 
 /** ARIA tablist with arrow-key navigation. Pair with a panel id of `panel-{tab id}`. */
 export function Tabs<T extends string>({ label, tabs, active, onChange }: Props<T>) {
+  const pillId = useId();
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const onKeyDown = (e: KeyboardEvent, index: number) => {
@@ -51,7 +52,7 @@ export function Tabs<T extends string>({ label, tabs, active, onChange }: Props<
             onKeyDown={(e) => onKeyDown(e, i)}
             className={cn('relative rounded-[1.1rem] px-4 py-3 text-center transition-colors', selected ? 'text-white' : 'text-navy hover:bg-slate-50')}
           >
-            {selected && <m.span layoutId="tab-pill" className="absolute inset-0 rounded-[1.1rem] bg-royal" transition={{ type: 'spring', stiffness: 380, damping: 34 }} />}
+            {selected && <m.span layoutId={pillId} className="absolute inset-0 rounded-[1.1rem] bg-royal" transition={{ type: 'spring', stiffness: 380, damping: 34 }} />}
             <span className="relative block text-sm font-bold">{tab.label}</span>
             <span className={cn('relative block text-xs', selected ? 'text-blue-100' : 'text-slate-500')}>{tab.hint}</span>
           </button>
