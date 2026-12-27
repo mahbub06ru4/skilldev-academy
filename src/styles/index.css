@@ -1,0 +1,93 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-navy: #0f172a;
+  --color-royal: #1e3a8a;
+  --color-emerald-brand: #059669;
+  --color-amber-brand: #f59e0b;
+  --color-ivory: #f8fafc;
+  --color-line: #e2e8f0;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans Variable', 'Inter Variable', system-ui, sans-serif;
+  --shadow-soft: 0 1px 2px rgb(15 23 42 / 0.04), 0 12px 32px -12px rgb(15 23 42 / 0.14);
+  --shadow-lift: 0 2px 4px rgb(15 23 42 / 0.05), 0 24px 48px -16px rgb(30 58 138 / 0.24);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    @apply bg-ivory font-sans text-slate-700 antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display text-navy tracking-tight;
+    text-wrap: balance;
+  }
+  button:not(:disabled), select, summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-amber-brand);
+    outline-offset: 2px;
+  }
+  section:focus {
+    outline: none;
+  }
+}
+
+@utility shell {
+  @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+}
+
+/* Eight-point star lattice, the recurring brand motif. */
+@utility pattern-star {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='%2364748b' stroke-opacity='.13'%3E%3Cpath d='M22 22h20v20H22z'/%3E%3Cpath d='M32 18l14 14-14 14-14-14z'/%3E%3C/svg%3E");
+}
+
+dialog.booking {
+  margin: auto;
+  width: min(42rem, calc(100vw - 1.5rem));
+  max-height: min(92dvh, 56rem);
+  border: 0;
+  border-radius: 1.5rem;
+  padding: 0;
+  background: white;
+  color: inherit;
+  box-shadow: 0 40px 80px -20px rgb(15 23 42 / 0.5);
+}
+dialog.booking::backdrop {
+  background: rgb(15 23 42 / 0.6);
+  backdrop-filter: blur(4px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog.booking[open] {
+    animation: modal-in 0.25s ease-out;
+  }
+  .float-slow {
+    animation: float 7s ease-in-out infinite;
+  }
+  .drift {
+    animation: float 9s ease-in-out -3s infinite;
+  }
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+@keyframes modal-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+}
+@keyframes float {
+  50% { transform: translateY(-8px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
