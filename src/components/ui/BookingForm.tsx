@@ -4,9 +4,10 @@ import { useState, type ReactNode } from 'react';
 import { useForm } from 'react-hook-form';
 import type { z } from 'zod';
 import { courses } from '../../data/courses';
+import { tracks } from '../../data/curriculum';
 import { site } from '../../data/site';
 import type { BookingPreset } from '../../hooks/useBooking';
-import { buildCourseMessage, buildTrialMessage, courseSchema, trialSchema } from '../../lib/booking';
+import { buildCourseMessage, buildEnrolMessage, buildTrialMessage, courseSchema, enrolSchema, trialSchema } from '../../lib/booking';
 import { grades, slotOptions, trackOptions } from '../../lib/trackOptions';
 import { isWhatsAppConfigured, whatsappUrl } from '../../lib/whatsapp';
 import { Button, ButtonLink } from './Button';
@@ -27,18 +28,28 @@ interface Field {
 const phoneField: Field = { id: 'phone', label: 'WhatsApp / Phone Number', type: 'tel', autoComplete: 'tel', placeholder: '+880 1XXX XXXXXX' };
 const messageField: Field = { id: 'message', label: 'Message (optional)', type: 'textarea', full: true };
 
+const trialFields: Field[] = [
+  { id: 'parentName', label: 'Parent Name', autoComplete: 'name' },
+  { id: 'studentName', label: 'Student Name', autoComplete: 'off' },
+  { id: 'grade', label: 'Grade', type: 'select', placeholder: 'Select grade', options: grades },
+  phoneField,
+  { id: 'track', label: 'Track of Interest', type: 'select', placeholder: 'Select track', options: trackOptions, full: true },
+  { id: 'slot', label: 'Preferred Time Slot', type: 'select', placeholder: 'Select slot', options: slotOptions, full: true },
+  messageField,
+];
+
 const forms = {
   trial: {
     schema: trialSchema,
     build: buildTrialMessage as (d: never) => string,
+    fields: trialFields,
+  },
+  enrol: {
+    schema: enrolSchema,
+    build: buildEnrolMessage as (d: never) => string,
     fields: [
-      { id: 'parentName', label: 'Parent Name', autoComplete: 'name' },
-      { id: 'studentName', label: 'Student Name', autoComplete: 'off' },
-      { id: 'grade', label: 'Grade', type: 'select', placeholder: 'Select grade', options: grades },
-      phoneField,
-      { id: 'track', label: 'Track of Interest', type: 'select', placeholder: 'Select track', options: trackOptions, full: true },
-      { id: 'slot', label: 'Preferred Time Slot', type: 'select', placeholder: 'Select slot', options: slotOptions, full: true },
-      messageField,
+      { id: 'subject', label: 'Course', type: 'select', placeholder: 'Select course', options: tracks.flatMap((t) => t.subjects.map((s) => s.title)), full: true },
+      ...trialFields,
     ] as Field[],
   },
   course: {
@@ -62,7 +73,7 @@ export default function BookingForm({ preset, onClose }: { preset: BookingPreset
   const config = forms[preset.kind ?? 'trial'];
   const [result, setResult] = useState<Result | null>(null);
   const [copied, setCopied] = useState(false);
-  const presets: Record<string, string | undefined> = { track: preset.track, slot: preset.slot, course: preset.course };
+  const presets: Record<string, string | undefined> = { track: preset.track, slot: preset.slot, course: preset.course, subject: preset.subject };
   const {
     register,
     handleSubmit,

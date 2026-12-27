@@ -2,6 +2,7 @@ import * as m from 'motion/react-m';
 import { useState } from 'react';
 import { cn } from '../../lib/cn';
 import { slots } from '../../data/schedule';
+import { site } from '../../data/site';
 
 const stroke = { fill: 'none', stroke: 'currentColor', strokeWidth: 2.4, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
 
@@ -57,6 +58,8 @@ const cards = [
     ),
   },
 ];
+
+const times = [...slots, { id: 'adults', time: site.adultHours, audience: 'Freelancers & professionals' }];
 
 /** Illustrative dashboard: sample values only, labelled as a preview. */
 export function HeroVisual() {
@@ -121,7 +124,7 @@ export function HeroVisual() {
         <div className="mt-4">
           <p className="text-xs font-semibold text-slate-600">Proposed time slots</p>
           <div className="mt-2 flex flex-wrap gap-2">
-            {slots.map((s, i) => (
+            {times.map((s, i) => (
               <button
                 key={s.id}
                 type="button"
@@ -129,11 +132,11 @@ export function HeroVisual() {
                 onClick={() => setSlot(i)}
                 className={cn('min-h-9 rounded-full px-3 text-xs font-semibold transition-colors', i === slot ? 'bg-emerald-700 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200')}
               >
-                {s.time.split(' – ')[0]}
+                {s.id === 'adults' ? `${s.time} · Adults` : s.time.split(' – ')[0]}
               </button>
             ))}
           </div>
-          <p className="mt-2 text-xs text-slate-600" aria-live="polite">{slots[slot].time} · {slots[slot].audience}</p>
+          <p className="mt-2 text-xs text-slate-600" aria-live="polite">{times[slot].time} · {times[slot].audience}</p>
         </div>
       </div>
     </div>

@@ -31,6 +31,8 @@ export const trialSchema = z.object({
   message,
 });
 
+export const enrolSchema = trialSchema.extend({ subject: choice('a course') });
+
 export const courseSchema = z.object({
   fullName: name('your name'),
   phone,
@@ -56,9 +58,26 @@ export function buildTrialMessage(d: z.infer<typeof trialSchema>): string {
   ].join('\n');
 }
 
+export function buildEnrolMessage(d: z.infer<typeof enrolSchema>): string {
+  return [
+    `Assalamu Alaikum, I would like to enroll my child at ${site.name}.`,
+    '',
+    `Course: ${d.subject}`,
+    `Parent Name: ${d.parentName}`,
+    `Student Name: ${d.studentName}`,
+    `Grade: ${d.grade}`,
+    `Track: ${d.track}`,
+    `Preferred Slot: ${d.slot}`,
+    `Phone Number: ${d.phone}`,
+    `Message: ${d.message || '-'}`,
+    '',
+    'Please share the course fee and schedule.',
+  ].join('\n');
+}
+
 export function buildCourseMessage(d: z.infer<typeof courseSchema>): string {
   return [
-    `Assalamu Alaikum, I am interested in a professional course at ${site.name}.`,
+    `Assalamu Alaikum, I would like to enroll in a professional course at ${site.name}.`,
     '',
     `Name: ${d.fullName}`,
     `Current Situation: ${d.occupation}`,
@@ -67,6 +86,6 @@ export function buildCourseMessage(d: z.infer<typeof courseSchema>): string {
     `Phone Number: ${d.phone}`,
     `Message: ${d.message || '-'}`,
     '',
-    'Please share the course details and schedule.',
+    'Please share the course fee and schedule.',
   ].join('\n');
 }

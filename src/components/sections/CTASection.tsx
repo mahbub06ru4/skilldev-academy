@@ -20,7 +20,7 @@ export function CTASection() {
               <p className="mt-4 text-lg text-blue-100">Discover how balanced, interactive learning can complement your child’s regular school journey.</p>
               <p className="mt-3 text-sm text-blue-100">
                 Freelancer or professional?{' '}
-                <button type="button" onClick={() => book({ kind: 'course' })} className="font-semibold text-amber-300 underline underline-offset-4">Enquire about adult courses</button>
+                <button type="button" onClick={() => book({ kind: 'course' })} className="font-semibold text-amber-300 underline underline-offset-4">Enroll in an adult course</button>
               </p>
               <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                 <Button variant="amber" size="lg" onClick={() => book()}><CalendarCheck aria-hidden className="size-5" /> Book Free Trial</Button>

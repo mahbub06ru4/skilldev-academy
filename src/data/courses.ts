@@ -11,6 +11,8 @@ export interface Course {
   duration?: string;
   level?: string;
   classTimes?: string;
+  /** e.g. '৳2,000 / month'. Shown on the course page. */
+  price?: string;
 }
 
 export const audiences: { id: Audience; label: string; hint: string }[] = [

@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import type { Accent, Subject } from '../../data/curriculum';
+import { courseHref } from '../../lib/catalog';
+import { ButtonLink } from '../ui/Button';
 import { cn } from '../../lib/cn';
 
 const accents: Record<Accent, { bar: string; icon: string; active: string }> = {
@@ -36,6 +38,9 @@ export function SubjectCard({ subject, playful }: { subject: Subject; playful: b
         </div>
         <div className="mt-auto pt-5">
           <p aria-live="polite" className="min-h-20 rounded-xl bg-ivory p-3 text-sm leading-relaxed text-slate-700">{subject.topics[selected].detail}</p>
+          <ButtonLink size="sm" className="mt-4 w-full" href={courseHref(subject.title)}>
+            Enroll<span className="sr-only"> in {subject.title}</span>
+          </ButtonLink>
         </div>
       </div>
     </article>

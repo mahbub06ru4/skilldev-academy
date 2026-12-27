@@ -25,7 +25,7 @@ export const faqs = [
   },
   {
     q: 'How can parents book a trial, and how do adults enquire?',
-    a: 'Use any “Book Free Trial” button, fill in the short form and send the prepared WhatsApp message. Your trial is confirmed only after our team replies with a time. Adults can use the “Enquire” button on any professional course.',
+    a: 'Use any “Book Free Trial” button, fill in the short form and send the prepared WhatsApp message. Your trial is confirmed only after our team replies with a time. Adults can press “Enroll” on any professional course, then “Enroll now” on its page.',
   },
   {
     q: 'Are recorded lessons available?',

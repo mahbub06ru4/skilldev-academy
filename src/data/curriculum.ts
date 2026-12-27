@@ -25,6 +25,8 @@ export interface Subject {
   icon: LucideIcon;
   accent: Accent;
   topics: Topic[];
+  /** e.g. '৳1,500 / month'. Shown on the course page. */
+  price?: string;
 }
 
 export interface Track {

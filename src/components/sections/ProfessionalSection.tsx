@@ -1,19 +1,20 @@
 import { Check } from 'lucide-react';
-import { useState } from 'react';
 import { audiences, courses, type Audience } from '../../data/courses';
 import { site } from '../../data/site';
-import { useBooking } from '../../hooks/useBooking';
-import { Button } from '../ui/Button';
+import { courseHref } from '../../lib/catalog';
+import { ButtonLink } from '../ui/Button';
 import { Card } from '../ui/Card';
 import { SectionHeading } from '../ui/SectionHeading';
 import { Tabs } from '../ui/Tabs';
 
 const TBA = 'To be announced';
 
-export function ProfessionalSection() {
-  const [audience, setAudience] = useState<Audience>('freelancers');
-  const book = useBooking();
+interface Props {
+  audience: Audience;
+  onChange: (id: Audience) => void;
+}
 
+export function ProfessionalSection({ audience, onChange }: Props) {
   return (
     <section id="professional" aria-labelledby="professional-title" tabIndex={-1} className="border-b border-line bg-white py-20 sm:py-28">
       <div className="shell">
@@ -24,7 +25,7 @@ export function ProfessionalSection() {
           description={`Proposed courses for freelancers and working professionals, planned for ${site.adultHours} and run separately from our children’s classes.`}
         />
         <div className="mt-12">
-          <Tabs label="Course audience" tabs={audiences} active={audience} onChange={setAudience} />
+          <Tabs label="Course audience" tabs={audiences} active={audience} onChange={onChange} />
         </div>
         <div role="tabpanel" id={`panel-${audience}`} aria-labelledby={`tab-${audience}`} tabIndex={0} className="mt-10 grid gap-6 rounded-3xl sm:grid-cols-2 xl:grid-cols-4">
           {courses.filter((c) => c.audience === audience).map(({ title, icon: Icon, learn, duration, level, classTimes }) => (
@@ -48,9 +49,9 @@ export function ProfessionalSection() {
                     </div>
                   ))}
                 </dl>
-                <Button size="sm" className="mt-5 w-full" onClick={() => book({ kind: 'course', course: title })}>
-                  Enquire<span className="sr-only"> about {title}</span>
-                </Button>
+                <ButtonLink size="sm" className="mt-5 w-full" href={courseHref(title)}>
+                  Enroll<span className="sr-only"> in {title}</span>
+                </ButtonLink>
               </div>
             </Card>
           ))}
